@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>*
+{
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(
+        circle at bottom,
+        #123b35,
+        #071820,
+        #020509
+    );
+}
+
+/* Garden */
+.garden {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 350px;
+    height: 420px;
+}
+
+/* Flower stems */
+.stem {
+    position: absolute;
+    bottom: 0;
+    left: var(--left);
+    width: 7px;
+    height: var(--height);
+    background: linear-gradient(
+        to right,
+        #087849,
+        #65f5a4
+    );
+    border-radius: 10px;
+    box-shadow: 0 0 12px #28a86b;
+    transform-origin: bottom;
+    transform: scaleY(0);
+    animation: grow 3s ease forwards;
+    animation-delay: var(--delay);
+}
+
+/* Leaves */
+.leaf {
+    position: absolute;
+    width: 45px;
+    height: 22px;
+    bottom: 30%;
+    left: 4px;
+    background: linear-gradient(
+        45deg,
+        #087849,
+        #75f5a4
+    );
+    border-radius: 0 80% 0 80%;
+    transform: rotate(-35deg);
+    box-shadow: 0 0 10px #25a76a;
+}
+
+.leaf2 {
+    bottom: 55%;
+    left: -40px;
+    transform: rotate(210deg);
+}
+
+/* Flower */
+.flower {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 0;
+    height: 0;
+    transform: scale(0);
+    animation: bloom 2s ease forwards;
+    animation-delay: calc(var(--delay) + 2.5s);
+}
+
+/* Flower petals */
+.petal {
+    position: absolute;
+    width: 28px;
+    height: 45px;
+    left: -14px;
+    bottom: 0;
+    border-radius: 50% 50% 45% 45%;
+    background: linear-gradient(
+        to top,
+        #e83e8c,
+        #ff91c4,
+        #ffd1e5
+    );
+    transform-origin: bottom center;
+    transform: rotate(var(--angle));
+    box-shadow: 0 0 15px #ff69b4;
+}
+
+/* Flower center */
+.center {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: -10px;
+    left: -10px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        #fff9a6,
+        #ffc400,
+        #ff9100
+    );
+    box-shadow: 0 0 20px gold;
+    animation: glow 2s infinite alternate;
+}
+
+/* Ground glow */
+.ground {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 320px;
+    height: 60px;
+    border-radius: 50%;
+    background: #1a8052;
+    filter: blur(25px);
+    opacity: 0.7;
+}
+
+/* Floating sparkles */
+.sparkle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: #fff6b0;
+    border-radius: 50%;
+    box-shadow: 0 0 12px gold;
+    animation: float 6s infinite;
+    animation-delay: var(--delay);
+    opacity: 0;
+}
+
+/* Background stars */
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px white;
+    animation: twinkle 3s infinite alternate;
+    animation-delay: var(--delay);
+}
+
+/* Animation effects */
+@keyframes grow {
+    from {
+        transform: scaleY(0);
+    }
+    to {
+        transform: scaleY(1);
+    }
+}
+
+@keyframes bloom {
+    0% {
+        transform: scale(0);
+    }
+    70% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-300px);
+        opacity: 0;
+    }
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 10px gold;
+    }
+    to {
+        box-shadow: 0 0 30px gold;
+    }
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.2;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Mobile screen */
+@media (max-width: 400px) {
+    .garden {
+        width: 350px;
+        transform: translateX(-50%) scale(0.85);
+        transform-origin: bottom center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background stars -->
+<div class="star" style="top:10%; left:15%; --delay:1s;"></div>
+<div class="star" style="top:20%; left:35%; --delay:2s;"></div>
+<div class="star" style="top:15%; left:70%; --delay:0.5s;"></div>
+<div class="star" style="top:30%; left:85%; --delay:1.5s;"></div>
+<div class="star" style="top:40%; left:10%; --delay:3s;"></div>
+<div class="star" style="top:5%; left:55%; --delay:2s;"></div>
+<div class="star" style="top:35%; left:50%; --delay:1s;"></div>
+
+<div class="garden">
+
+    <div class="ground"></div>
+
+    <!-- First flower -->
+    <div class="stem" style="--left:65px; --height:240px; --delay:0s;">
+        <div class="leaf"></div>
+        <div class="leaf leaf2"></div>
+
+        <div class="flower">
+            <div class="petal" style="--angle:0deg;"></div>
+            <div class="petal" style="--angle:60deg;"></div>
+            <div class="petal" style="--angle:120deg;"></div>
+            <div class="petal" style="--angle:180deg;"></div>
+            <div class="petal" style="--angle:240deg;"></div>
+            <div class="petal" style="--angle:300deg;"></div>
+            <div class="center"></div>
+        </div>
+    </div>
+
+    <!-- Second flower -->
+    <div class="stem" style="--left:170px; --height:330px; --delay:0.5s;">
+        <div class="leaf"></div>
+        <div class="leaf leaf2"></div>
+
+        <div class="flower">
+            <div class="petal" style="--angle:0deg;"></div>
+            <div class="petal" style="--angle:60deg;"></div>
+            <div class="petal" style="--angle:120deg;"></div>
+            <div class="petal" style="--angle:180deg;"></div>
+            <div class="petal" style="--angle:240deg;"></div>
+            <div class="petal" style="--angle:300deg;"></div>
+            <div class="center"></div>
+        </div>
+    </div>
+
+    <!-- Third flower -->
+    <div class="stem" style="--left:275px; --height:270px; --delay:1s;">
+        <div class="leaf"></div>
+        <div class="leaf leaf2"></div>
+
+        <div class="flower">
+            <div class="petal" style="--angle:0deg;"></div>
+            <div class="petal" style="--angle:60deg;"></div>
+            <div class="petal" style="--angle:120deg;"></div>
+            <div class="petal" style="--angle:180deg;"></div>
+            <div class="petal" style="--angle:240deg;"></div>
+            <div class="petal" style="--angle:300deg;"></div>
+            <div class="center"></div>
+        </div>
+    </div>
+
+    <!-- Floating sparkles -->
+    <div class="sparkle" style="left:30px; bottom:50px; --delay:1s;"></div>
+    <div class="sparkle" style="left:80px; bottom:80px; --delay:2s;"></div>
+    <div class="sparkle" style="left:130px; bottom:120px; --delay:3s;"></div>
+    <div class="sparkle" style="left:190px; bottom:60px; --delay:1.5s;"></div>
+    <div class="sparkle" style="left:250px; bottom:100px; --delay:2.5s;"></div>
+    <div class="sparkle" style="left:310px; bottom:40px; --delay:4s;"></div>
+    <div class="sparkle" style="left:50px; bottom:150px; --delay:2s;"></div>
+    <div class="sparkle" style="left:220px; bottom:180px; --delay:3s;"></div>
+    <div class="sparkle" style="left:150px; bottom:90px; --delay:1s;"></div>
+    <div class="sparkle" style="left:290px; bottom:130px; --delay:4s;"></div>
+
+</div>
+
+</body>
+</html>
+Sent
+Compose
+Write a message
